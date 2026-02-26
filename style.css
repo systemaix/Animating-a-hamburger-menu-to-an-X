@@ -1,0 +1,49 @@
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #111827; 
+}
+
+.menu-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    outline: none;
+    transition: filter 0.3s;
+}
+
+.menu-btn:hover {
+    filter: drop-shadow(0 0 15px rgba(56, 189, 248, 0.5));
+}
+
+/* The SVG Lines */
+.line {
+    fill: #38bdf8;
+    /* This ensures rotation happens from the center of the line itself */
+    transform-origin: center;
+    transform-box: fill-box; 
+    transition: transform 0.5s cubic-bezier(0.4, -0.1, 0.2, 1.5), 
+                opacity 0.5s ease;
+}
+
+/* --- THE PIXEL-PERFECT ACTIVE (X) STATE --- */
+
+/* 1. Move the top line DOWN 25px to the center, then rotate */
+.menu-btn.active .line.top {
+    transform: translateY(25px) rotate(45deg);
+}
+
+/* 2. Middle line shrinks into nothing */
+.menu-btn.active .line.middle {
+    transform: scaleX(0);
+    opacity: 0;
+}
+
+/* 3. Move the bottom line UP 25px to the center, then rotate */
+.menu-btn.active .line.bottom {
+    transform: translateY(-25px) rotate(-45deg);
+}
